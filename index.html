@@ -14,18 +14,43 @@
       background: black;
     }
 
-    iframe {
+    .wrapper {
       width: 100vw;
       height: 100vh;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 1280px;   /* base game size */
+      height: 720px;
       border: none;
+      transform-origin: top left;
       display: block;
     }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://ubg-seven.vercel.app/games/my-rusty-submarine/index.html"
-    allowfullscreen
-  ></iframe>
+  <div class="wrapper">
+    <iframe
+      id="game"
+      src="https://ubg-seven.vercel.app/games/my-rusty-submarine/index.html"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <script>
+    const iframe = document.getElementById("game");
+
+    function resizeGame() {
+      const scaleX = window.innerWidth / 1280;
+      const scaleY = window.innerHeight / 720;
+      const scale = Math.max(scaleX, scaleY); // fills screen
+
+      iframe.style.transform = `scale(${scale})`;
+    }
+
+    window.addEventListener("resize", resizeGame);
+    resizeGame();
+  </script>
 </body>
 </html>
